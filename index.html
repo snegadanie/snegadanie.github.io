@@ -77,6 +77,7 @@ button{font-family:inherit;cursor:pointer}
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="shg"><stop offset="0" stop-color="#6f80f5" stop-opacity=".95"/><stop offset=".45" stop-color="#7f8fff" stop-opacity=".7"/><stop offset=".8" stop-color="#8fa0ff" stop-opacity=".22"/><stop offset="1" stop-color="#9fb0ff" stop-opacity="0"/></radialGradient></defs></svg>
 
 <header class="top">
   <p class="logo">Снегадание</p>
@@ -166,9 +167,9 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ru=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?f[2]:b>1&&b<5?f[1]:b===1?f[0]:f[2];};
 const KEY='snegadanie.web.v1';
-const S={me:{id:'',clicks:0,wished:false,t0:0,done:0},others:{clicks:0,players:0,start:0,done:0},goal:500,force:false,uid:null,db:null,screen:'play',angle:0};
+const S={me:{id:'',clicks:0,wished:false,t0:0,done:0,ep:0},others:{clicks:0,players:0,start:0,done:0},goal:500,force:false,uid:null,db:null,screen:'play',angle:0};
 
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.me.id=String(r.id||'');S.me.clicks=r.clicks|0;S.me.wished=r.wished===true;S.me.t0=+r.t0||0;S.me.done=+r.done||0;}}catch(e){}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.me.id=String(r.id||'');S.me.clicks=r.clicks|0;S.me.wished=r.wished===true;S.me.t0=+r.t0||0;S.me.done=+r.done||0;S.me.ep=(r.ep|0)||(S.me.clicks>0?-1:0);}}catch(e){}
   if(!S.me.id)S.me.id=window.crypto&&crypto.randomUUID?crypto.randomUUID():'l'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);if(S.me.clicks>=X)S.me.wished=true;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S.me));}catch(e){}}
 function seeded(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
@@ -234,7 +235,7 @@ function ball(sfx,seed){
       '<g class="tex">'+texture(seed)+'</g>'+
    '<ellipse cx="-.45" cy="-.52" rx=".34" ry=".18" fill="#fff0c4" opacity=".6" transform="rotate(-38 -.45 -.52)"/></g>';}
 /* длинная тень от низкого солнца: вправо по снегу */
-const shadow=(cx,rx,ry,o)=>'<ellipse cx="'+cx+'" cy="0" rx="'+rx+'" ry="'+ry+'" fill="#7f8fff" opacity="'+(o||.6)+'"/>';
+const shadow=(cx,rx,ry,o)=>'<ellipse cx="'+cx+'" cy="0" rx="'+rx*1.3+'" ry="'+ry*1.5+'" fill="url(#shg)" opacity="'+Math.min(1,(o||.6)*1.35)+'"/>';
 
 /* человечек 1.6 м: оранжевая куртка, красная шапка, жёлтый шарф; свет слева */
 function person(j,jd,h,hd,sc,arm,sh){return '<g>'+(sh?shadow(1.1,1.15,.08,.55):'')+
@@ -248,7 +249,8 @@ function person(j,jd,h,hd,sc,arm,sh){return '<g>'+(sh?shadow(1.1,1.15,.08,.55):'
 const PERSON=person('#ff4d12','#c93608','#ff2e4d','#c41636','#ffd83b',true,true),PERSON_TOP=person('#ff4d12','#c93608','#ff2e4d','#c41636','#ffd83b',true,false);
 const COATS=[['#ff4d12','#c93608','#ff2e4d','#c41636','#ffd83b'],['#ffd83b','#e0ae12','#2e43e0','#1b27a8','#ff4d12'],['#ff2e4d','#c41636','#ffd83b','#e0ae12','#19b8e6'],['#19b8e6','#0e8cc0','#ff4d12','#c93608','#ffd83b'],['#fbfbff','#b9c5ff','#ff2e4d','#c41636','#19b8e6']];
 /* такса 0.35 м */
-const DOG='<g>'+shadow(.5,.6,.05,.55)+'<path d="M-.38 -.12 Q-.4 -.28 -.2 -.28 L.22 -.28 Q.3 -.28 .32 -.34 L.36 -.42 Q.46 -.44 .5 -.34 L.52 -.26 Q.5 -.2 .4 -.2 L.36 -.12Z" fill="#4a2c1c"/><path d="M-.3 -.14 Q0 -.1 .36 -.14 L.36 -.12 L-.36 -.12Z" fill="#2e1a10"/><path d="M-.3 -.12 L-.3 0 M-.18 -.12 L-.18 0 M.2 -.12 L.2 0 M.3 -.12 L.3 0" stroke="#2e1a10" stroke-width=".05"/><path d="M-.38 -.22 L-.5 -.32" stroke="#4a2c1c" stroke-width=".05" stroke-linecap="round"/><path d="M.38 -.38 L.34 -.24" stroke="#2e1a10" stroke-width=".06" stroke-linecap="round"/><circle cx=".44" cy="-.35" r=".018" fill="#fff"/></g>';
+/* такса: длинное низкое тело, короткие лапы, вытянутая морда, висячее ухо */
+const DOG='<g>'+shadow(.4,.62,.05,.55)+'<path d="M-.45 -.27 Q-.57 -.34 -.6 -.46" stroke="#8a4a22" stroke-width=".04" stroke-linecap="round" fill="none"/>'+'<rect x="-.31" y="-.12" width=".06" height=".12" rx=".02" fill="#5e3116"/><rect x=".14" y="-.12" width=".06" height=".12" rx=".02" fill="#5e3116"/>'+'<path d="M-.38 -.1 Q-.48 -.11 -.47 -.21 Q-.46 -.32 -.34 -.32 L.2 -.32 L.3 -.47 Q.36 -.52 .43 -.48 L.6 -.4 Q.64 -.37 .6 -.34 L.43 -.31 Q.36 -.22 .33 -.1Z" fill="#8a4a22"/>'+'<path d="M-.44 -.16 Q-.05 -.09 .33 -.14 L.33 -.1 L-.38 -.1 Q-.44 -.1 -.44 -.16Z" fill="#5e3116"/>'+'<rect x="-.4" y="-.12" width=".065" height=".12" rx=".02" fill="#8a4a22"/><rect x=".23" y="-.12" width=".065" height=".12" rx=".02" fill="#8a4a22"/>'+'<path d="M.33 -.5 Q.27 -.42 .3 -.3 Q.36 -.26 .4 -.33 Q.42 -.42 .39 -.5Z" fill="#5e3116"/>'+'<path d="M.19 -.31 L.29 -.45" stroke="#ffd83b" stroke-width=".035" stroke-linecap="round"/>'+'<circle cx=".61" cy="-.375" r=".026" fill="#101650"/><circle cx=".47" cy="-.425" r=".018" fill="#101650"/><circle cx=".475" cy="-.43" r=".006" fill="#fff"/>'+'<path d="M-.3 -.305 Q-.05 -.33 .15 -.31" stroke="#b8693a" stroke-width=".025" stroke-linecap="round" fill="none" opacity=".8"/></g>';
 /* ёлка высотой h м: светлая сторона слева, тень справа, снег на ветках */
 function TREE(h,seed){const r=seeded('tr'+seed);let s='<g transform="scale('+h+')">'+shadow(.9,1,.05,.5)+'<rect x="-.035" y="-.14" width=".07" height=".14" fill="#4a2c1c"/>';
   [[-.12,.42],[-.42,.33],[-.68,.22]].forEach(([y,w],i)=>{const t=y-.34-i*.02,e=' L'+f2(w*.6)+' '+f2(y-.05)+' L'+f2(w*.35)+' '+f2(y+.02)+' L0 '+f2(y-.04);
@@ -329,7 +331,7 @@ function buildPlay(){
 function paint(d){
   const r=d/2,rpx=Math.min(RMAX,24+34*r),sc=Math.min(70,rpx/r);
   /* пока ком маленький, сдвигаем сцену вправо, чтобы такса не уходила за край; когда вырос — влево, чтобы справа встал ориентир */
-  cxNow=CX+45*clamp((2.6-d)/.8,0,1)-clamp(VW/2-RMAX-5,0,48)*clamp((d-2.6)/.8,0,1);
+  cxNow=CX+52*clamp((2.9-d)/.5,0,1)-clamp(VW/2-RMAX-5,0,48)*clamp((d-2.6)/.8,0,1);
   const room=(200+VW/2-cxNow)/sc-r;
   MARKS.forEach((m,i)=>{const on=d>=m[0]&&d<m[1];MKS[i].classList.toggle('on',on);if(!on)return;
     const w=m[3]-m[2],xl=w<=room-.14*r?r*1.07:r+room-.05*r-w;MKS[i].setAttribute('transform','translate('+(xl-m[2]).toFixed(3)+',0)');});
@@ -340,8 +342,8 @@ function paint(d){
   T.setAttribute('transform','rotate('+S.angle+')');
   /* пока ком меньше человечка, тот толкает его слева; потом гуляет по верху с таксой */
   const low=d<2.4;P.style.display=low?'':'none';$('P2').style.display=low?'none':'';
-  if(low){$('pa').setAttribute('transform','translate('+(-r-.45)+',0)');$('pb').setAttribute('transform','translate('+(-r-1.3)+',0)');}
-  else{const k=Math.max(1,7/sc);$('ta').setAttribute('transform','translate('+(-r*.2)+','+(-d*.995)+') scale('+k+')');$('tb').setAttribute('transform','translate('+(r*.16)+','+(-d*.99)+') scale('+k+')');}
+  if(low){$('pa').setAttribute('transform','translate('+(-r-.45)+',0)');$('pb').setAttribute('transform','translate('+(-r-1.45)+',0)');}
+  else{const k=Math.max(1,7/sc);$('ta').setAttribute('transform','translate('+(-r*.2)+','+(-d*.995)+') scale('+k+')');$('tb').setAttribute('transform','translate('+(r*.16+.32*k)+','+(-d*.985)+') scale('+k+')');}
 }
 /* снежные брызги из-под кома при толчке */
 function puff(){if(still)return;const g=$('puffs'),r=Math.min(RMAX,24+17*dCur);
@@ -361,14 +363,20 @@ function hud(){
   $('after').hidden=!S.me.wished;
 }
 let wT=0,busy=false;
-async function sync(){if(!SB_KEY||busy)return;busy=true;
-  try{const r=await fetch(SB_URL+'/rest/v1/rpc/kom_sync',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:S.me.id,p_clicks:S.me.clicks})});
-    if(r.ok){const v=await r.json()||{},k=v.my|0;
-      if(k>S.me.clicks){S.me.clicks=k;if(k>=X)S.me.wished=true;save();if(S.screen==='play'){dCur=dOf(k);paint(dCur);hud();}}
+async function sync(){if(!SB_KEY||busy)return;busy=true;let again=false;
+  const call=b=>fetch(SB_URL+'/rest/v1/rpc/kom_sync',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});
+  try{let r=await call({p_id:S.me.id,p_clicks:S.me.clicks,p_epoch:S.me.ep});
+    if(r.status===404)r=await call({p_id:S.me.id,p_clicks:S.me.clicks});
+    if(r.ok){const v=await r.json()||{},k=v.my|0,ep=v.epoch|0;
+      /* в базе начали новый сезон: ком и предсказание у игрока обнуляются; новичок просто запоминает номер сезона */
+      if(ep&&ep!==S.me.ep){const was=S.me.ep;S.me.ep=ep;
+        if(was!==0){S.me.clicks=0;S.me.wished=false;S.me.t0=0;S.angle=0;closeWish();}else if(S.me.clicks>0)again=true;
+        save();if(S.screen==='play'){dCur=dOf(S.me.clicks);paint(dCur);hud();}}
+      else if(k>S.me.clicks){S.me.clicks=k;if(k>=X)S.me.wished=true;save();if(S.screen==='play'){dCur=dOf(k);paint(dCur);hud();}}
       S.others.clicks=Math.max(0,v.others_clicks|0);S.others.players=Math.max(0,v.others_players|0);
       if((v.goal|0)>0)S.goal=v.goal|0;S.force=v.force===true;S.others.start=+v.start||0;S.others.done=+v.done||0;
       if(S.screen==='man'){paintMan(prog());intensity=prog()>=1?2.4:1;}}
-  }catch(e){}busy=false;}
+  }catch(e){}busy=false;if(again)sync();}
 function remote(now){if(!SB_KEY)return;clearTimeout(wT);wT=setTimeout(sync,now?0:800);}
 function push(){
   S.me.clicks++;S.angle+=38;
