@@ -66,6 +66,8 @@ button{font-family:inherit;cursor:pointer}
 .card .toast{text-align:center}
 .x{position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:26px;line-height:1}
 
+.mk{opacity:0;transition:opacity .35s}
+.mk.on{opacity:1}
 .jig{animation:jig .16s ease-out}
 @keyframes jig{40%{transform:translateY(3px)}}
 .puff{fill:#fff;animation:puff .55s ease-out forwards}
@@ -261,19 +263,60 @@ const HOUSE=(()=>{const r=seeded('house');let d='';
   let k='';for(let i=0;i<5;i++){const u=.15+r()*.7,x=-3.2*(1-u)+r()*.6,y=-4.1-u*2.6+.5;k+='<path d="M'+f2(x)+' '+f2(y)+' l'+f2(.5+r()*.6)+' '+f2(-.35-r()*.3)+'" stroke="#d3daff" stroke-width=".14" stroke-linecap="round" opacity=".8"/>';}
   return HOUSE0.replace('<rect x="-.6"',d+'<rect x="-.6"').replace('<path d="M-3.3 -4',k+'<path d="M-3.3 -4');})();
 
+/* ================= ориентиры под подписи: стоят справа от кома в настоящем масштабе (метры) ================= */
+const ELEPH='<g>'+shadow(1.6,3,.16,.5)+
+ '<rect x="-1.25" y="-1.4" width=".5" height="1.4" fill="#5560a8"/><rect x=".95" y="-1.4" width=".5" height="1.4" fill="#5560a8"/>'+
+ '<path d="M-1.95 -1.2 Q-2.15 -3.1 -.5 -3.15 L.9 -3.1 Q1.95 -3 1.9 -1.9 L1.9 -1.2Z" fill="#8795dd"/><path d="M-1.93 -1.75 Q0 -1 1.9 -1.7 L1.9 -1.2 L-1.95 -1.2Z" fill="#6672c0"/>'+
+ '<rect x="-1.88" y="-1.4" width=".56" height="1.4" fill="#8795dd"/><rect x=".32" y="-1.4" width=".56" height="1.4" fill="#8795dd"/>'+
+ '<path d="M-1.98 -2.6 q-.32 .5 -.2 1.05" stroke="#6672c0" stroke-width=".08" stroke-linecap="round" fill="none"/>'+
+ '<circle cx="2.05" cy="-2.45" r=".82" fill="#8795dd"/><path d="M2.62 -2.5 Q3 -1.7 2.72 -.85 Q2.6 -.45 2.95 -.4" stroke="#8795dd" stroke-width=".4" stroke-linecap="round" fill="none"/>'+
+ '<path d="M2.3 -1.95 q.35 .28 .6 -.05" stroke="#fbfbff" stroke-width=".11" stroke-linecap="round" fill="none"/>'+
+ '<ellipse cx="1.5" cy="-2.45" rx=".55" ry=".78" fill="#6672c0"/><circle cx="2.32" cy="-2.68" r=".06" fill="#101650"/>'+
+ '<path d="M-1.3 -3.13 Q0 -3.24 1 -3.1" stroke="#fff" stroke-width=".11" stroke-linecap="round" fill="none"/><path d="M1.75 -3.22 q.3 -.08 .6 .02" stroke="#fff" stroke-width=".09" stroke-linecap="round" fill="none"/></g>';
+const BUS=(()=>{let w='';for(let i=0;i<5;i++)w+='<rect x="'+f2(-5.1+i*1.5)+'" y="-2.75" width="1.2" height="1.05" rx=".1" fill="#141c7a"/><path d="M'+f2(-4.95+i*1.5)+' -1.85 l.35 -.75" stroke="#7391ff" stroke-width=".07" stroke-linecap="round"/>';
+ return '<g>'+shadow(3,7.4,.22,.5)+'<rect x="-5.5" y="-3.15" width="11" height="2.7" rx=".35" fill="#ffd83b"/><path d="M4.7 -3.15 L5.15 -3.15 Q5.5 -3.15 5.5 -2.8 L5.5 -.8 Q5.5 -.45 5.15 -.45 L4.7 -.45Z" fill="#e0ae12"/>'+
+ '<rect x="-5.5" y="-1.3" width="11" height=".32" fill="#ff4d12"/>'+w+
+ '<rect x="2.55" y="-2.75" width=".95" height="2.2" rx=".08" fill="#1b27a8"/><rect x="3.85" y="-2.75" width="1.4" height="1.2" rx=".14" fill="#19b8e6"/><path d="M4.05 -1.75 l.4 -.8" stroke="#fff" stroke-width=".08" stroke-linecap="round" opacity=".7"/>'+
+ '<circle cx="-3.5" cy="-.5" r=".54" fill="#141c7a"/><circle cx="-3.5" cy="-.5" r=".2" fill="#b9c5ff"/><circle cx="3.3" cy="-.5" r=".54" fill="#141c7a"/><circle cx="3.3" cy="-.5" r=".2" fill="#b9c5ff"/>'+
+ '<circle cx="5.38" cy="-1" r=".13" fill="#fff0c4"/><path d="M-5.15 -3.2 L5.1 -3.2" stroke="#fff" stroke-width=".16" stroke-linecap="round"/></g>';})();
+const YARD='<g transform="scale(1.25)">'+HOUSE+'</g>';
+const BLOCK=(()=>{const r=seeded('block');let w='';
+  for(const c of [-12,0,12]){w+='<rect x="'+(c-.8)+'" y="-26" width="1.6" height="24" fill="#d9c9c4"/><rect x="'+(c-.95)+'" y="-2.2" width="1.9" height="2.2" fill="#141c7a"/><rect x="'+(c-1.6)+'" y="-2.75" width="3.2" height=".4" fill="#ff4d12"/>';
+    for(let f=0;f<9;f++){const y=-25.3+f*2.8;if(f<8)w+='<rect x="'+(c-.4)+'" y="'+f2(y+.2)+'" width=".8" height="1.1" fill="#7391ff"/>';
+      for(const dx of [-4.9,-2.7,1.3,3.5])w+='<rect x="'+f2(c+dx)+'" y="'+f2(y)+'" width="1.4" height="1.5" fill="'+(r()<.38?'#ffd83b':r()<.5?'#3c52ee':'#2e43e0')+'"/>';}}
+  return '<g>'+shadow(24,30,1.2,.45)+'<rect x="-18" y="-27" width="36" height="27" fill="#f6eadc"/><path d="M18 -27 L21 -28.4 L21 -1.4 L18 0Z" fill="#a99bc8"/>'+w+
+   '<path d="M-18.3 -27 L18 -27 L21 -28.4 L-15.3 -28.4Z" fill="#fbfbff"/><path d="M-18 -27 L18 -27" stroke="#c9d3ff" stroke-width=".3"/></g>';})();
+const EIFFEL=(()=>{let l='';for(const y of [-150,-180,-210,-240]){const hw=19-12*((-125-y)/145);l+='<path d="M'+f2(-hw)+' '+y+' L'+f2(hw)+' '+y+'" stroke="#8f2404" stroke-width="2.4"/>';}
+  for(const [x0,y0,x1,y1] of [[-54,-12,-37,-30],[-37,-12,-50,-30],[-47,-34,-30,-52],[-31,-34,-43,-52],[-40,-58,-23,-80],[-24,-60,-36,-80],[-32,-86,-20,-110]])l+='<path d="M'+x0+' '+y0+' L'+x1+' '+y1+' M'+(-x0)+' '+y0+' L'+(-x1)+' '+y1+'" stroke="#8f2404" stroke-width="2.2"/>';
+  return '<g>'+shadow(110,150,6,.45)+'<path d="M-62 0 Q-30 -70 -22 -115 L-33 -115 L-33 -125 L-19 -125 Q-12 -190 -7 -270 L-9 -270 L-9 -278 L-4 -278 L-1.5 -330 L1.5 -330 L4 -278 L9 -278 L9 -270 L7 -270 Q12 -190 19 -125 L33 -125 L33 -115 L22 -115 Q30 -70 62 0 L40 0 Q28 -55 0 -62 Q-28 -55 -40 0Z" fill="#e03f0c"/>'+
+   '<path d="M0 -330 L1.5 -330 L4 -278 L9 -278 L9 -270 L7 -270 Q12 -190 19 -125 L33 -125 L33 -115 L22 -115 Q30 -70 62 0 L40 0 Q28 -55 0 -62Z" fill="#b02f08"/>'+l+
+   '<path d="M-60 -2 Q-29 -70 -21 -114 M-18 -126 Q-11 -190 -6 -269" stroke="#ff9a66" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="-33" y="-125" width="66" height="3" fill="#fbfbff"/><rect x="-9" y="-278" width="18" height="2.4" fill="#fbfbff"/></g>';})();
+const MOUNT='<g><path d="M-7000 0 L-2600 -5200 L-1500 -4700 L0 -8849 L1100 -6900 L1900 -7300 L4900 0Z" fill="#5a74f0"/><path d="M0 -8849 L1100 -6900 L1900 -7300 L4900 0 L900 0 L-300 -4200Z" fill="#3549e6"/>'+
+ '<path d="M0 -8849 L-1050 -7150 L-560 -7450 L-180 -6900 L60 -7500Z" fill="#fbfbff"/><path d="M0 -8849 L60 -7500 L420 -7050 L760 -7500 L1100 -6900Z" fill="#c9d3ff"/>'+
+ '<path d="M-2600 -5200 L-3150 -4550 L-2700 -4750 L-2300 -4400 L-1900 -4880Z" fill="#fbfbff"/><path d="M1900 -7300 L1500 -6800 L1950 -6650 L2350 -6350Z" fill="#c9d3ff"/></g>';
+/* [диаметр от, до, левый край, правый край, рисунок] */
+const MARKS=[[3,5,-2.1,3.1,ELEPH],[5,12,-5.6,5.9,BUS],[12,30,-4.6,6.1,YARD],[30,120,-18.5,21.5,BLOCK],[120,400,-63,63,EIFFEL],[5000,1e12,-2600,2600,MOUNT]];
+/* «свой климат»: облака вокруг большого кома, в долях его радиуса */
+const CLOUDS=[[-.98,-.2,.62],[.92,.3,.56],[.3,-.98,.46],[-.35,.55,.4]].map(([x,y,k])=>'<g transform="translate('+x+','+y+') scale('+k+')"><ellipse cx=".04" cy=".17" rx=".92" ry=".17" fill="#7f8fff"/><ellipse cx="-.48" cy=".04" rx=".45" ry=".21" fill="#e6eaff"/><ellipse cx="0" cy="-.1" rx=".5" ry=".31" fill="#fff"/><ellipse cx=".5" cy=".05" rx=".42" ry=".2" fill="#e6eaff"/><ellipse cx="0" cy=".06" rx=".8" ry=".12" fill="#fff"/></g>').join('');
+
 /* ================= экран «Ком» ================= */
-const CX=200,GY=262;
+const CX=200,GY=262,RMAX=86;let VW=400,MKS=[],CL;
 const dOf=n=>n<=X?.4*Math.pow(1.36,n):Math.min(2e5,.4*Math.pow(1.36,X)*Math.pow(1.12,n-X));
 let dCur=dOf(0),tw=0,cxNow=CX,W,B,BS,P,T;
 function buildPlay(){
   $('sv').innerHTML='<defs><clipPath id="cbA"><path d="'+BLOB+'"/></clipPath></defs>'+backdrop('A')+
    '<g id="J"><g id="W"><g transform="translate(-16,0)">'+HOUSE+'</g><g transform="translate(14,0)">'+TREE(5,1)+'</g><g transform="translate(-7,0)">'+TREE(3,2)+'</g><g transform="translate(8,0)">'+TREE(2.2,3)+'</g>'+
-   '<g id="BS">'+shadow(1.5,2.6,.2,.6)+'</g><g id="P"><g id="pa">'+PERSON+'</g><g id="pb">'+DOG+'</g></g><g id="B">'+ball('A',3)+'</g><g id="P2"><g id="ta">'+PERSON_TOP+'</g><g id="tb">'+DOG+'</g></g></g></g><g id="puffs"></g>';
-  W=$('W');B=$('B');BS=$('BS');P=$('P');T=B.querySelector('.tex');
+   '<g id="MK">'+MARKS.map((m,i)=>'<g class="mk" id="mk'+i+'">'+m[4]+'</g>').join('')+'</g><g id="BS">'+shadow(1.5,2.6,.2,.6)+'</g><g id="P"><g id="pa">'+PERSON+'</g><g id="pb">'+DOG+'</g></g><g id="B">'+ball('A',3)+'</g><g id="CL" class="mk" opacity=".92">'+CLOUDS+'</g><g id="P2"><g id="ta">'+PERSON_TOP+'</g><g id="tb">'+DOG+'</g></g></g></g><g id="puffs"></g>';
+  W=$('W');B=$('B');BS=$('BS');P=$('P');T=B.querySelector('.tex');MKS=MARKS.map((m,i)=>$('mk'+i));CL=$('CL');
 }
 function paint(d){
-  const r=d/2,rpx=Math.min(95,24+34*r),sc=Math.min(70,rpx/r);
-  cxNow=CX+45*clamp((2.6-d)/.8,0,1); /* пока ком маленький, сдвигаем сцену вправо, чтобы такса не уходила за край */
+  const r=d/2,rpx=Math.min(RMAX,24+34*r),sc=Math.min(70,rpx/r);
+  /* пока ком маленький, сдвигаем сцену вправо, чтобы такса не уходила за край; когда вырос — влево, чтобы справа встал ориентир */
+  cxNow=CX+45*clamp((2.6-d)/.8,0,1)-clamp(VW/2-RMAX-5,0,48)*clamp((d-2.6)/.8,0,1);
+  const room=(200+VW/2-cxNow)/sc-r;
+  MARKS.forEach((m,i)=>{const on=d>=m[0]&&d<m[1];MKS[i].classList.toggle('on',on);if(!on)return;
+    const w=m[3]-m[2],xl=w<=room-.14*r?r*1.07:r+room-.05*r-w;MKS[i].setAttribute('transform','translate('+(xl-m[2]).toFixed(3)+',0)');});
+  CL.classList.toggle('on',d>=400);CL.setAttribute('transform','translate(0,'+(-r)+') scale('+r+')');
   W.setAttribute('transform','translate('+f2(cxNow)+','+GY+') scale('+sc+')');
   B.setAttribute('transform','translate(0,'+(-r)+') scale('+r+')');
   BS.setAttribute('transform','scale('+r+')');
@@ -284,7 +327,7 @@ function paint(d){
   else{const k=Math.max(1,7/sc);$('ta').setAttribute('transform','translate('+(-r*.2)+','+(-d*.995)+') scale('+k+')');$('tb').setAttribute('transform','translate('+(r*.16)+','+(-d*.99)+') scale('+k+')');}
 }
 /* снежные брызги из-под кома при толчке */
-function puff(){if(still)return;const g=$('puffs'),r=Math.min(95,24+17*dCur);
+function puff(){if(still)return;const g=$('puffs'),r=Math.min(RMAX,24+17*dCur);
   for(let i=0;i<5;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','ellipse');c.setAttribute('class','puff');
     c.setAttribute('cx',f2(cxNow-r*(.45+Math.random()*.6)));c.setAttribute('cy',f2(GY-1-Math.random()*4));c.setAttribute('rx',f2(2+Math.random()*3.5));c.setAttribute('ry',f2(1.4+Math.random()*2));
     c.style.setProperty('--dx',f2(-12-Math.random()*20)+'px');c.style.setProperty('--dy',f2(-6-Math.random()*16)+'px');g.appendChild(c);setTimeout(()=>c.remove(),600);}}
@@ -388,7 +431,7 @@ function draw(){cx.clearRect(0,0,w,h);
     cx.globalAlpha=f.o*clamp((lim-f.y)/(36*dpr),0,1);cx.fillStyle='#fff';cx.beginPath();cx.ellipse(f.x,f.y,f.r*1.4,f.r,0,0,6.283);cx.fill();}cx.globalAlpha=1;}
 function loop(){draw();requestAnimationFrame(loop);}
 function limit(){const b=$(S.screen==='play'?'sPlay':'sMan').querySelector('.stage').getBoundingClientRect();lim=(b.bottom||innerHeight)*dpr;}
-function fit(){for(const id of ['sv','sv2']){const el=$(id),b=el.parentNode.getBoundingClientRect();if(!b.height)continue;const vw=clamp(300*b.width/b.height,250,400);el.setAttribute('viewBox',f2(200-vw/2)+' 0 '+f2(vw)+' 300');}limit();}
+function fit(){for(const id of ['sv','sv2']){const el=$(id),b=el.parentNode.getBoundingClientRect();if(!b.height)continue;const vw=clamp(300*b.width/b.height,250,400);el.setAttribute('viewBox',f2(200-vw/2)+' 0 '+f2(vw)+' 300');if(id==='sv'&&vw!==VW){VW=vw;if(S.screen==='play'&&W)paint(dCur);}}limit();}
 const roFit=new ResizeObserver(fit);
 
 /* ================= старт ================= */
