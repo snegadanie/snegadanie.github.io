@@ -392,34 +392,39 @@ function closeWish(){$('veil').classList.remove('on');}
 
 /* ================= экран «Снеговик» ================= */
 function buildMan(){
-  const b=id=>'<g id="'+id+'">'+ball('B',id.length+id.charCodeAt(1))+'</g>';
+  const EX={m1:['<ellipse cx="-.9" cy=".34" rx=".24" ry=".3" fill="#fbfbff"/><ellipse cx=".93" cy=".3" rx=".22" ry=".33" fill="#aebcff"/>','<path d="M-.72 .3 Q-.1 .62 .7 .26" stroke="#b3c0ff" stroke-width=".055" fill="none" stroke-linecap="round"/><path d="M-.5 -.42 Q.1 -.2 .62 -.46" stroke="#c6d0ff" stroke-width=".04" fill="none" stroke-linecap="round" opacity=".8"/>'],
+   m2:['<ellipse cx="-.92" cy=".22" rx=".2" ry=".26" fill="#fbfbff"/><ellipse cx=".95" cy=".25" rx=".2" ry=".28" fill="#aebcff"/>','<path d="M-.68 .38 Q0 .66 .66 .34" stroke="#b3c0ff" stroke-width=".06" fill="none" stroke-linecap="round"/>'],
+   m3:['<ellipse cx="-.86" cy=".42" rx=".24" ry=".22" fill="#fbfbff"/><ellipse cx=".84" cy=".46" rx=".26" ry=".22" fill="#aebcff"/>','']};
+  /* пухлый снеговик: комья приплюснуты и расплылись, у каждого складка и бока */
+  const b=id=>'<g id="'+id+'">'+EX[id][0]+ball('B',id.length+id.charCodeAt(1))+EX[id][1]+'</g>';
   $('sv2').innerHTML='<defs><clipPath id="cbB"><path d="'+BLOB+'"/></clipPath></defs>'+backdrop('B')+
    '<g transform="translate(200,'+GY+') scale(.92)"><g id="crowd"></g><g id="msh"></g>'+
-   '<g id="arms"><path d="M-.85 -.1 L-2.1 -.85 M-1.6 -.55 L-1.85 -1.05 M-1.6 -.55 L-2.05 -.45 M.85 -.1 L2.1 -.85 M1.6 -.55 L1.9 -1.02" stroke="#4a2c1c" stroke-width=".08" stroke-linecap="round" fill="none"/></g>'+
+   '<g id="arms"><path d="M-1.12 -.05 L-1.72 -.42 M-1.5 -.29 L-1.56 -.62 M-1.5 -.29 L-1.8 -.2 M1.14 0 L1.76 -.3 M1.55 -.2 L1.7 -.5 M1.55 -.2 L1.84 -.12" stroke="#4a2c1c" stroke-width=".11" stroke-linecap="round" fill="none"/></g>'+
    b('m1')+b('m2')+
-   '<g id="btns"><circle cx="-.05" cy="-.42" r=".085" fill="#141c7a"/><circle cx="-.07" cy="-.05" r=".085" fill="#141c7a"/><circle cx="-.05" cy=".32" r=".085" fill="#141c7a"/></g>'+
+   '<g id="btns"><circle cx="-.12" cy="-.4" r=".1" fill="#141c7a"/><circle cx=".07" cy="-.02" r=".135" fill="#141c7a"/><circle cx="-.05" cy=".38" r=".09" fill="#141c7a"/></g>'+
    b('m3')+
-   '<g id="face"><circle cx="-.36" cy="-.22" r=".12" fill="#101650"/><circle cx=".28" cy="-.22" r=".12" fill="#101650"/><circle cx="-.4" cy="-.26" r=".035" fill="#fff"/><circle cx=".24" cy="-.26" r=".035" fill="#fff"/>'+
-    '<g fill="#101650"><circle cx="-.42" cy=".32" r=".055"/><circle cx="-.22" cy=".42" r=".055"/><circle cx="0" cy=".45" r=".055"/><circle cx=".2" cy=".41" r=".055"/></g></g>'+
-   '<g id="nose"><path d="M-.04 -.02 L1.15 .14 L-.04 .22Z" fill="#ff4d12"/><path d="M-.04 .1 L1.15 .14 L-.04 .22Z" fill="#c93608"/><path d="M.3 .02 L.33 .14 M.6 .07 L.62 .15" stroke="#c93608" stroke-width=".03"/></g>'+
+   '<g id="face"><circle cx="-.42" cy="-.2" r=".17" fill="#101650"/><circle cx=".3" cy="-.3" r=".1" fill="#101650"/><circle cx="-.47" cy="-.26" r=".05" fill="#fff"/><circle cx=".27" cy="-.33" r=".03" fill="#fff"/>'+
+    '<path d="M.14 -.52 L.48 -.44" stroke="#101650" stroke-width=".06" stroke-linecap="round"/><ellipse cx="-.66" cy=".16" rx=".16" ry=".1" fill="#ff6f91" opacity=".45"/><ellipse cx=".62" cy=".14" rx=".14" ry=".09" fill="#ff6f91" opacity=".4"/>'+
+    '<g fill="#101650"><circle cx="-.5" cy=".36" r=".06"/><circle cx="-.3" cy=".52" r=".075"/><circle cx="-.05" cy=".5" r=".055"/><circle cx=".17" cy=".58" r=".07"/><circle cx=".4" cy=".4" r=".05"/></g></g>'+
+   '<g id="nose"><path d="M-.08 -.06 Q.62 -.22 1.22 .3 Q.5 .16 -.08 .24Z" fill="#ff4d12"/><path d="M-.08 .1 Q.6 .02 1.22 .3 Q.5 .16 -.08 .24Z" fill="#c93608"/><path d="M.3 -.07 L.32 .08 M.62 0 L.6 .13" stroke="#c93608" stroke-width=".03"/></g>'+
    '<g id="hat" transform="rotate(-8)"><path d="M-.85 -.72 L-.62 -1.95 L.62 -1.95 L.85 -.72Z" fill="#ff4d12"/><path d="M.22 -.72 L.28 -1.95 L.62 -1.95 L.85 -.72Z" fill="#c93608"/><ellipse cx="0" cy="-1.95" rx=".62" ry=".09" fill="#ff7a3d"/><path d="M-.88 -.72 L.88 -.72" stroke="#c43405" stroke-width=".09" stroke-linecap="round"/><path d="M-.55 -1.6 Q-.62 -1.1 -.66 -.85" stroke="#ff9a66" stroke-width=".06" fill="none" opacity=".8"/></g>'+
    '</g>';
 }
 function paintMan(p){
-  const parts=[['m1',0,.34,60],['m2',.34,.67,42],['m3',.67,.9,30]],c={};
+  const parts=[['m1',0,.34,62,1.42,.9,0,0],['m2',.34,.67,45,1.3,.88,4,-4],['m3',.67,.9,27,1.14,.95,-5,6]],c={};
   let y=0;
-  parts.forEach(([id,a,b,R])=>{const k=clamp((p-a)/(b-a),0,1),r=k>0?R*(.25+.75*k):0,g=$(id);
-    g.style.display=r>0?'':'none';const cy=y-r*.92;c[id]=[cy,r];
-    g.setAttribute('transform','translate(0,'+f2(cy)+') scale('+f2(r)+')');if(r>0)y-=r*1.78;});
-  const [c1,r1]=c.m1,[c2,r2]=c.m2,[c3,r3]=c.m3;
-  $('msh').innerHTML=r1?'<g transform="scale('+f2(r1)+')">'+shadow(1.6,2.9,.2,.5)+'</g>':'';
-  const at=(id,cy,r,show)=>{const g=$(id);g.style.display=show?'':'none';if(show)g.setAttribute('transform','translate(0,'+f2(cy)+') scale('+f2(r)+')'+(id==='hat'?' rotate(-8)':''));};
-  at('arms',c2,r2,p>=.67);at('btns',c2,r2,p>=.67);
-  at('face',c3,r3,p>=.85);at('nose',c3,r3,p>=.95);at('hat',c3,r3,p>=1);
+  parts.forEach(([id,a,b,R,sx,sy,ox,rot])=>{const k=clamp((p-a)/(b-a),0,1),r=k>0?R*(.25+.75*k):0,g=$(id);
+    g.style.display=r>0?'':'none';const cy=y-r*sy*.9,x=ox*r/R;c[id]=[cy,r,x];
+    g.setAttribute('transform','translate('+f2(x)+','+f2(cy)+') rotate('+rot+') scale('+f2(r*sx)+','+f2(r*sy)+')');if(r>0)y-=r*sy*1.64;});
+  const [c1,r1]=c.m1,[c2,r2,x2]=c.m2,[c3,r3,x3]=c.m3;
+  $('msh').innerHTML=r1?'<g transform="scale('+f2(r1*1.4)+','+f2(r1)+')">'+shadow(1.6,2.9,.2,.5)+'</g>':'';
+  const at=(id,x,cy,r,show)=>{const g=$(id);g.style.display=show?'':'none';if(show)g.setAttribute('transform','translate('+f2(x)+','+f2(cy)+') scale('+f2(r)+')'+(id==='hat'?' rotate(-17) translate(-.16,.1)':''));};
+  at('arms',x2,c2,r2,p>=.67);at('btns',x2,c2,r2,p>=.67);
+  at('face',x3,c3,r3,p>=.85);at('nose',x3,c3,r3,p>=.95);at('hat',x3,c3,r3,p>=1);
   const n=Math.min(players(),16),rc=seeded('crowd'),ppl=[];
-  for(let i=0;i<n;i++){const s=i%2?-1:1,j=Math.floor(i/2),row=Math.floor(j/4),x=s*(76+(j%4)*12+row*6+rc()*5),c=COATS[Math.floor(rc()*COATS.length)];
+  for(let i=0;i<n;i++){const s=i%2?-1:1,j=Math.floor(i/2),row=Math.floor(j/4),x=s*(94+(j%4)*8+row*4+rc()*3),c=COATS[Math.floor(rc()*COATS.length)];
     ppl.push([row+rc()*.5,'<g transform="translate('+f2(x)+','+f2(-row*11-rc()*4)+') scale('+f2(27*(1-row*.2)*(.9+rc()*.2))+')">'+person(c[0],c[1],c[2],c[3],c[4],false,true)+'</g>']);}
-  if(n>=3)ppl.push([-1,'<g transform="translate(-66,3) scale(24)">'+DOG+'</g>']);
+  if(n>=3)ppl.push([-1,'<g transform="translate(-96,7) scale(24)">'+DOG+'</g>']);
   $('crowd').innerHTML=ppl.sort((a,b)=>b[0]-a[0]).map(p=>p[1]).join('');
   let mt=MAN[0][1];for(const [k,t] of MAN)if(p>=k)mt=t;$('cap2').textContent=mt;
   const pl=players();
