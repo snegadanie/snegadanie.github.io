@@ -286,11 +286,27 @@ const BLOCK=(()=>{const r=seeded('block');let w='';
       for(const dx of [-4.9,-2.7,1.3,3.5])w+='<rect x="'+f2(c+dx)+'" y="'+f2(y)+'" width="1.4" height="1.5" fill="'+(r()<.38?'#ffd83b':r()<.5?'#3c52ee':'#2e43e0')+'"/>';}}
   return '<g>'+shadow(24,30,1.2,.45)+'<rect x="-18" y="-27" width="36" height="27" fill="#f6eadc"/><path d="M18 -27 L21 -28.4 L21 -1.4 L18 0Z" fill="#a99bc8"/>'+w+
    '<path d="M-18.3 -27 L18 -27 L21 -28.4 L-15.3 -28.4Z" fill="#fbfbff"/><path d="M-18 -27 L18 -27" stroke="#c9d3ff" stroke-width=".3"/></g>';})();
-const EIFFEL=(()=>{let l='';for(const y of [-150,-180,-210,-240]){const hw=19-12*((-125-y)/145);l+='<path d="M'+f2(-hw)+' '+y+' L'+f2(hw)+' '+y+'" stroke="#8f2404" stroke-width="2.4"/>';}
-  for(const [x0,y0,x1,y1] of [[-54,-12,-37,-30],[-37,-12,-50,-30],[-47,-34,-30,-52],[-31,-34,-43,-52],[-40,-58,-23,-80],[-24,-60,-36,-80],[-32,-86,-20,-110]])l+='<path d="M'+x0+' '+y0+' L'+x1+' '+y1+' M'+(-x0)+' '+y0+' L'+(-x1)+' '+y1+'" stroke="#8f2404" stroke-width="2.2"/>';
-  return '<g>'+shadow(110,150,6,.45)+'<path d="M-62 0 Q-30 -70 -22 -115 L-33 -115 L-33 -125 L-19 -125 Q-12 -190 -7 -270 L-9 -270 L-9 -278 L-4 -278 L-1.5 -330 L1.5 -330 L4 -278 L9 -278 L9 -270 L7 -270 Q12 -190 19 -125 L33 -125 L33 -115 L22 -115 Q30 -70 62 0 L40 0 Q28 -55 0 -62 Q-28 -55 -40 0Z" fill="#e03f0c"/>'+
-   '<path d="M0 -330 L1.5 -330 L4 -278 L9 -278 L9 -270 L7 -270 Q12 -190 19 -125 L33 -125 L33 -115 L22 -115 Q30 -70 62 0 L40 0 Q28 -55 0 -62Z" fill="#b02f08"/>'+l+
-   '<path d="M-60 -2 Q-29 -70 -21 -114 M-18 -126 Q-11 -190 -6 -269" stroke="#ff9a66" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="-33" y="-125" width="66" height="3" fill="#fbfbff"/><rect x="-9" y="-278" width="18" height="2.4" fill="#fbfbff"/></g>';})();
+const EIFFEL=(()=>{
+  /* настоящие пропорции: высота 330 м, основание 125 м, площадки на 57, 115 и 276 м; полуширины снаружи и изнутри опор по высоте */
+  const O=[[62.5,0],[52,20],[43,40],[35.5,57],[27,85],[20.5,115],[15,150],[11,190],[8,230],[5.5,276]],I=[[37.5,0],[31,18],[24,38],[17,57],[10,85],[5,115],[2.2,150],[0,182]];
+  const hw=(p,y)=>{for(let k=1;k<p.length;k++)if(y<=p[k][1]){const a=p[k-1],b=p[k];return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]);}return p[p.length-1][0];};
+  const up=(p,sg)=>p.map(([x,y])=>f2(sg*x)+' '+(-y)).join(' L'),dn=(p,sg)=>p.slice().reverse().map(([x,y])=>f2(sg*x)+' '+(-y)).join(' L');
+  const body='M'+up(O,-1)+' L'+dn(O,1)+' L'+up(I,1)+' L'+dn(I,-1)+'Z',shade='M'+up(O,1)+' L0 -276 L0 -182 L'+dn(I,1)+'Z';
+  let l='';const ln=(x0,y0,x1,y1)=>{l+='M'+f2(x0)+' '+(-y0)+' L'+f2(x1)+' '+(-y1)+' ';};
+  /* решётка: кресты и пояса на опорах, выше второй площадки — на едином стволе */
+  const lv=[0,10,20,30,40,52];for(let k=1;k<lv.length;k++){const a=lv[k-1],b=lv[k];for(const g of [-1,1]){ln(g*hw(O,a),a,g*hw(I,b),b);ln(g*hw(I,a),a,g*hw(O,b),b);ln(g*hw(I,b),b,g*hw(O,b),b);}}
+  const l2=[60,72,85,98,113];for(let k=1;k<l2.length;k++){const a=l2[k-1],b=l2[k];for(const g of [-1,1]){ln(g*hw(O,a),a,g*hw(I,b),b);ln(g*hw(I,a),a,g*hw(O,b),b);ln(g*hw(I,b),b,g*hw(O,b),b);}}
+  const l3=[118,134,150,168,188,208,230,252,274];for(let k=1;k<l3.length;k++){const a=l3[k-1],b=l3[k];ln(-hw(O,a),a,hw(O,b),b);ln(hw(O,a),a,-hw(O,b),b);ln(-hw(O,b),b,hw(O,b),b);}
+  let st='';for(const x of [-24,-16,-8,0,8,16,24])st+='M'+x+' -53 L'+x+' '+f2(-47+Math.abs(x)*Math.abs(x)*.045)+' ';
+  return '<g>'+shadow(110,150,6,.45)+
+   '<path d="M-33 -54 L-31 -18 Q-30 -46 0 -47 Q30 -46 31 -18 L33 -54Z" fill="#6b3f2a" opacity=".45"/><path d="'+st+'" stroke="#6b3f2a" stroke-width="1.2"/><path d="M-31 -18 Q-30 -46 0 -47 Q30 -46 31 -18" stroke="#6b3f2a" stroke-width="3.6" fill="none"/>'+
+   '<path d="'+body+'" fill="#6b3f2a"/><path d="'+shade+'" fill="#4f2e1f"/><path d="'+l+'" stroke="#a87552" stroke-width="1.1" fill="none" opacity=".9"/>'+
+   '<path d="M'+up(O,-1)+'" stroke="#e8a070" stroke-width="1.8" fill="none" stroke-linejoin="round"/>'+
+   '<rect x="-37" y="-60" width="74" height="6.5" fill="#6b3f2a"/><rect x="0" y="-60" width="37" height="6.5" fill="#4f2e1f"/><rect x="-37" y="-61.4" width="74" height="1.8" fill="#fbfbff"/>'+
+   '<rect x="-22" y="-118" width="44" height="5.5" fill="#6b3f2a"/><rect x="0" y="-118" width="22" height="5.5" fill="#4f2e1f"/><rect x="-22" y="-119.3" width="44" height="1.6" fill="#fbfbff"/>'+
+   '<rect x="-8" y="-281" width="16" height="5" fill="#6b3f2a"/><rect x="0" y="-281" width="8" height="5" fill="#4f2e1f"/><rect x="-8" y="-282" width="16" height="1.3" fill="#fbfbff"/>'+
+   '<rect x="-4.6" y="-291" width="9.2" height="10" fill="#6b3f2a"/><rect x="0" y="-291" width="4.6" height="10" fill="#4f2e1f"/><path d="M-4.6 -291 Q0 -301 4.6 -291Z" fill="#6b3f2a"/>'+
+   '<path d="M0 -298 L0 -330 M-2.2 -308 L2.2 -308 M-1.5 -317 L1.5 -317" stroke="#4f2e1f" stroke-width="1.3" stroke-linecap="round"/></g>';})();
 const MOUNT='<g><path d="M-7000 0 L-2600 -5200 L-1500 -4700 L0 -8849 L1100 -6900 L1900 -7300 L4900 0Z" fill="#5a74f0"/><path d="M0 -8849 L1100 -6900 L1900 -7300 L4900 0 L900 0 L-300 -4200Z" fill="#3549e6"/>'+
  '<path d="M0 -8849 L-1050 -7150 L-560 -7450 L-180 -6900 L60 -7500Z" fill="#fbfbff"/><path d="M0 -8849 L60 -7500 L420 -7050 L760 -7500 L1100 -6900Z" fill="#c9d3ff"/>'+
  '<path d="M-2600 -5200 L-3150 -4550 L-2700 -4750 L-2300 -4400 L-1900 -4880Z" fill="#fbfbff"/><path d="M1900 -7300 L1500 -6800 L1950 -6650 L2350 -6350Z" fill="#c9d3ff"/></g>';
