@@ -43,8 +43,8 @@ button{font-family:inherit;cursor:pointer}
 .foot>div{width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .cap{margin:0;font:800 clamp(24px,5.8vw,32px)/1.1 var(--f-body);letter-spacing:-.02em;color:var(--cob);text-wrap:balance;min-height:1.05em}
 .sub{margin:0;color:var(--mute);font-size:16px;text-wrap:balance;min-height:1.5em;white-space:pre-line}
-.balls{display:flex;gap:6px;justify-content:center}
-.balls i{width:14px;height:14px;border-radius:50%;border:2px solid #9fb0ff}
+.balls{display:flex;gap:5px;justify-content:center}
+.balls i{width:10px;height:10px;border-radius:50%;border:2px solid #9fb0ff}
 .balls i.on{background:var(--cob);border-color:var(--cob)}
 .btn{appearance:none;border:0;border-radius:999px;background:var(--orange);color:#fff;font:700 18px var(--f-body);padding:15px 34px;min-height:52px;box-shadow:0 5px 0 #c43405;transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c43405}
@@ -89,7 +89,7 @@ button{font-family:inherit;cursor:pointer}
 <section class="screen on" id="sPlay" aria-label="Твой снежный ком">
   <div class="stage"><svg id="sv" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
   <div class="foot"><div>
-    <p class="cap" id="cap" aria-live="polite">Нажми «Катить ком» 10 раз</p>
+    <p class="cap" id="cap" aria-live="polite">Нажми «Катить ком» 20 раз</p>
     <p class="sub" id="sub">и узнай, что тебе накатали на 2027</p>
     <div class="balls" id="balls" aria-hidden="true"></div>
     <button class="btn big" id="push">Катить ком</button>
@@ -129,7 +129,7 @@ button{font-family:inherit;cursor:pointer}
 const SHARE_URL=location.origin+location.pathname;
 /* общий снеговик хранится в Supabase; SB_KEY — публичный (publishable / anon) ключ проекта. Пока он пустой, игра работает без общего счёта */
 const SB_URL='https://uqidaopzuxcfmnvhfjnl.supabase.co',SB_KEY='sb_publishable_ZlsEdH5uKrGkGQogRsvaqg__WwYrcKR';
-const X=10;
+const X=20; /* кликов до предсказания */
 const WISHES=[
  'В 2027-м у тебя получится заработать на своём увлечении, и это вдохновит тебя заняться им ещё серьёзнее.',
  'В 2027-м у тебя появится новый повод для праздника и ещё одна дата, которую захочется отмечать каждый год.',
@@ -317,7 +317,8 @@ const CLOUDS=[[-.98,-.2,.62],[.92,.3,.56],[.3,-.98,.46],[-.35,.55,.4]].map(([x,y
 
 /* ================= экран «Ком» ================= */
 const CX=200,GY=262,RMAX=86;let VW=400,MKS=[],CL;
-const dOf=n=>n<=X?.4*Math.pow(1.36,n):Math.min(2e5,.4*Math.pow(1.36,X)*Math.pow(1.12,n-X));
+/* темп роста привязан к X: к предсказанию ком всегда около 8,7 м, дальше растёт так же неторопливо */
+const GK=10/X,dOf=n=>n<=X?.4*Math.pow(1.36,n*GK):Math.min(2e5,.4*Math.pow(1.36,10)*Math.pow(1.12,(n-X)*GK));
 let dCur=dOf(0),tw=0,cxNow=CX,W,B,BS,P,T;
 function buildPlay(){
   $('sv').innerHTML='<defs><clipPath id="cbA"><path d="'+BLOB+'"/></clipPath></defs>'+backdrop('A')+
@@ -356,7 +357,7 @@ function hud(){
   $('balls').innerHTML=Array.from({length:X},(_,i)=>'<i class="'+(i<p?'on':'')+'"></i>').join('');
   $('balls').hidden=S.me.wished;
   if(n===0){$('cap').textContent='Нажми «Катить ком» '+X+' раз';$('sub').textContent='и узнай, что тебе накатали на 2027';}
-  else{$('cap').textContent=capFor(d);$('sub').textContent=S.me.wished?'Твой ком вырос до '+fmt(d)+'. И общий снеговик растёт вместе с ним!':SAY[p%SAY.length]+' · '+fmt(d);}
+  else{$('cap').textContent=capFor(d);$('sub').textContent=S.me.wished?'Твой ком вырос до '+fmt(d)+'. И общий снеговик растёт вместе с ним!':SAY[p>=X-1?9:1+Math.floor((p-1)*8/(X-2))]+' · '+fmt(d);}
   $('after').hidden=!S.me.wished;
 }
 let wT=0,busy=false;
