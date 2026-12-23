@@ -423,7 +423,7 @@ function paintMan(p){
   $('crowd').innerHTML=ppl.sort((a,b)=>b[0]-a[0]).map(p=>p[1]).join('');
   let mt=MAN[0][1];for(const [k,t] of MAN)if(p>=k)mt=t;$('cap2').textContent=mt;
   const pl=players();
-  if(p>=1){const tm=span();$('sub2').textContent='Наш снеговик готов! Вместе мы слепили его'+(tm?' за '+tm:'')+'.\nВсего участников: '+pl;$('back').textContent='Катить ком дальше';}
+  if(p>=1){const tm=span();$('sub2').textContent='Вместе мы слепили его'+(tm?' за '+tm:'')+'.\nВсего участников: '+pl;$('back').textContent='Катить ком дальше';}
   else{$('sub2').textContent='Готов на '+Math.round(p*100)+'% · '+pl+' '+ru(pl,['коллега лепит', 'коллеги лепят', 'коллег лепят']);$('back').textContent='Катить ком дальше';}
 }
 
