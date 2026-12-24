@@ -174,7 +174,7 @@ const ru=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?f[2]:b>1&&b<5?
 const KEY='snegadanie.web.v1';
 const S={me:{id:'',clicks:0,wished:false,t0:0,done:0,ep:0},others:{clicks:0,players:0,start:0,done:0},goal:500,force:false,uid:null,db:null,screen:'play',angle:0};
 
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.me.id=String(r.id||'');S.me.clicks=r.clicks|0;S.me.wished=r.wished===true;S.me.t0=+r.t0||0;S.me.done=+r.done||0;S.me.ep=(r.ep|0)||(S.me.clicks>0?-1:0);}}catch(e){}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.me.id=String(r.id||'');S.me.clicks=r.clicks|0;S.me.wished=r.wished===true;S.me.t0=+r.t0||0;S.me.done=+r.done||0;S.me.ep='ep' in r?Math.max(0,r.ep|0):(S.me.clicks>0?-1:0);}}catch(e){}
   if(!S.me.id)S.me.id=window.crypto&&crypto.randomUUID?crypto.randomUUID():'l'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);if(S.me.clicks>=X)S.me.wished=true;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S.me));}catch(e){}}
 function seeded(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
