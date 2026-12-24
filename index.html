@@ -439,7 +439,7 @@ function paintMan(p){
 /* ================= снежок коллеге ================= */
 function shareText(){return 'Лови снежок! Мы лепим большого снеговика всей командой и уже собрали его на '+Math.round(prog()*100)+'%. Катай свой снежный ком, помоги нам закончить снеговика и получи предсказание на 2027 год.'+(SHARE_URL?' '+SHARE_URL:'');}
 function throwBall(out){
-  const done=ok=>{$(out).textContent=ok?'Скопировано! Теперь закинь в коллегу':'Ой, попробуй вручную: '+shareText();};
+  const done=ok=>{$(out).textContent=ok?'Теперь закинь в коллегу':'Ой, попробуй вручную: '+shareText();};
   try{navigator.clipboard.writeText(shareText()).then(()=>done(true),()=>done(false));}catch(e){done(false);}
 }
 
