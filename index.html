@@ -162,7 +162,7 @@ const WISHES=[
  'Весной вы с кем-то из коллег просидите в кафе до самого закрытия, и из этого вечера вырастет дружба.'
 ];
 /* подписи к диаметру кома, в метрах: подпись действует, пока диаметр меньше порога */
-const CAPS=[[.5,'Пока снежок'],[.9,'Покатили!'],[1.3,'Ком уже тебе по пояс'],[1.7,'Теперь и ком и всё по плечу'],[3,'Кто кого теперь катает?'],[5,'Гига ком, что и слона не заметили'],[12,'Ком, тебе на следующей'],[30,'Сдаётся ком с видом на двор'],[120,'Вау! В коме уже три подъезда'],[400,'Франция, это тебе за 1812'],[9000,'Ого, у кома появился свой климат'],[1e12,'Гора Эверест на фоне кома... Это х...']];
+const CAPS=[[.5,'Пока снежок'],[.9,'Покатили!'],[1.3,'Ком уже тебе по пояс'],[1.7,'Теперь и ком и всё по плечу'],[3,'Кто кого теперь катает?'],[5,'Гига ком, что и слона не заметили'],[12,'Ком, тебе на следующей'],[30,'Сдаётся ком с видом на двор'],[120,'Вау! В коме уже три подъезда'],[400,'Франция, это тебе за 1812'],[9000,'Ого, у кома появился свой климат'],[1e5,'Гора Эверест на фоне кома... Это х...'],[1e12,'Хьюстон, у нас ком']];
 const SAY=['','Пошло, снег липнет','Хорошо катится','Так держать','Уже тяжеловато','Половина пути','Ещё чуть-чуть','Предсказание греется','Почти','Последний толчок'];
 /* подписи к общему снеговику: действует, когда прогресс не меньше порога */
 const MAN=[[0,'Давай слепим снеговика вместе!'],[.01,'Лепим первый ком'],[.34,'Первый ком готов, лепим второй'],[.67,'Лепим голову снеговика'],[.9,'Осталось добавить нос и шляпу'],[1,'Наш снеговик готов!']];
@@ -326,8 +326,18 @@ const CX=200,GY=262,RMAX=86;let VW=400,MKS=[],CL;
 /* темп роста привязан к X: к предсказанию ком всегда около 8,7 м, дальше растёт так же неторопливо */
 const GK=10/X,dOf=n=>n<=X?.4*Math.pow(1.36,n*GK):Math.min(5e5,.4*Math.pow(1.36,10)*Math.pow(1.12,(n-X)*GK));
 let dCur=dOf(0),tw=0,cxNow=CX,W,B,BS,P,T;
+/* космос: когда ком перерастает стратосферу, небо гаснет, проступают звёзды и изгиб Земли */
+function space(){const r=seeded('space');let st='';
+  for(let i=0;i<90;i++){const b=r();st+='<circle cx="'+f2(-20+r()*440)+'" cy="'+f2(r()*236)+'" r="'+f2(.35+b*b*1.3)+'" fill="'+(r()<.2?'#ffd83b':'#fff')+'" opacity="'+f2(.45+r()*.55)+'"/>';}
+  return '<g id="SP" style="opacity:0"><defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05061c"/><stop offset=".7" stop-color="#0d1250"/><stop offset="1" stop-color="#1b27a8"/></linearGradient>'+
+   '<radialGradient id="eag" gradientUnits="userSpaceOnUse" cx="200" cy="'+(GY+594)+'" r="640"><stop offset=".935" stop-color="#8fd8ff" stop-opacity=".9"/><stop offset=".965" stop-color="#5a7cff" stop-opacity=".35"/><stop offset="1" stop-color="#5a7cff" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="erg" gradientUnits="userSpaceOnUse" x1="0" y1="'+(GY-8)+'" x2="0" y2="300"><stop offset="0" stop-color="#3f6bff"/><stop offset="1" stop-color="#2233c4"/></linearGradient><clipPath id="ecp"><circle cx="200" cy="'+(GY+594)+'" r="600"/></clipPath></defs>'+
+   '<rect x="-420" y="-420" width="1240" height="760" fill="url(#spg)"/>'+st+
+   '<circle cx="200" cy="'+(GY+594)+'" r="640" fill="url(#eag)"/><circle cx="200" cy="'+(GY+594)+'" r="600" fill="url(#erg)"/>'+
+   '<g clip-path="url(#ecp)" fill="#fff" opacity=".8"><ellipse cx="70" cy="'+(GY+14)+'" rx="46" ry="3.2"/><ellipse cx="112" cy="'+(GY+22)+'" rx="30" ry="2.4"/><ellipse cx="318" cy="'+(GY+11)+'" rx="38" ry="2.8"/><ellipse cx="270" cy="'+(GY+27)+'" rx="52" ry="3"/><ellipse cx="20" cy="'+(GY+30)+'" rx="34" ry="2.6"/><ellipse cx="385" cy="'+(GY+25)+'" rx="30" ry="2.4"/></g>'+
+   '<rect x="-420" y="270" width="1240" height="30" fill="url(#fdA)"/></g>';}
 function buildPlay(){
-  $('sv').innerHTML='<defs><clipPath id="cbA"><path d="'+BLOB+'"/></clipPath></defs>'+backdrop('A')+
+  $('sv').innerHTML='<defs><clipPath id="cbA"><path d="'+BLOB+'"/></clipPath></defs>'+backdrop('A')+space()+
    '<g id="J"><g id="W"><g transform="translate(-16,0)">'+HOUSE+'</g><g transform="translate(14,0)">'+TREE(5,1)+'</g><g transform="translate(-7,0)">'+TREE(3,2)+'</g><g transform="translate(8,0)">'+TREE(2.2,3)+'</g>'+
    '<g id="MK">'+MARKS.map((m,i)=>'<g class="mk" id="mk'+i+'">'+m[4]+'</g>').join('')+'</g><g id="BS">'+shadow(1.5,2.6,.2,.6)+'</g><g id="P"><g id="pa">'+PERSON+'</g><g id="pb">'+DOG+'</g></g><g id="B">'+ball('A',3)+'</g><g id="CL" class="mk" opacity=".92">'+CLOUDS+'</g><g id="P2"><g id="ta">'+PERSON_TOP+'</g><g id="tb">'+DOG+'</g></g></g></g><g id="puffs"></g>';
   W=$('W');B=$('B');BS=$('BS');P=$('P');T=B.querySelector('.tex');MKS=MARKS.map((m,i)=>$('mk'+i));CL=$('CL');
@@ -339,6 +349,7 @@ function paint(d){
   const room=(200+VW/2-cxNow)/sc-r;
   MARKS.forEach((m,i)=>{const on=d>=m[0]&&d<m[1];MKS[i].classList.toggle('on',on);if(!on)return;
     const w=m[3]-m[2],xl=w<=room-.14*r?r*1.07:r+room-.05*r-w;MKS[i].setAttribute('transform','translate('+(xl-m[2]).toFixed(3)+',0)');});
+  $('SP').style.opacity=f2(clamp((Math.log10(d)-4.18)/.82,0,1));
   CL.classList.toggle('on',d>=400);CL.setAttribute('transform','translate(0,'+(-r)+') scale('+r+')');
   W.setAttribute('transform','translate('+f2(cxNow)+','+GY+') scale('+sc+')');
   B.setAttribute('transform','translate(0,'+(-r)+') scale('+r+')');
