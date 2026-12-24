@@ -324,7 +324,7 @@ const CLOUDS=[[-.98,-.2,.62],[.92,.3,.56],[.3,-.98,.46],[-.35,.55,.4]].map(([x,y
 /* ================= экран «Ком» ================= */
 const CX=200,GY=262,RMAX=86;let VW=400,MKS=[],CL;
 /* темп роста привязан к X: к предсказанию ком всегда около 8,7 м, дальше растёт так же неторопливо */
-const GK=10/X,dOf=n=>n<=X?.4*Math.pow(1.36,n*GK):Math.min(2e5,.4*Math.pow(1.36,10)*Math.pow(1.12,(n-X)*GK));
+const GK=10/X,dOf=n=>n<=X?.4*Math.pow(1.36,n*GK):Math.min(5e5,.4*Math.pow(1.36,10)*Math.pow(1.12,(n-X)*GK));
 let dCur=dOf(0),tw=0,cxNow=CX,W,B,BS,P,T;
 function buildPlay(){
   $('sv').innerHTML='<defs><clipPath id="cbA"><path d="'+BLOB+'"/></clipPath></defs>'+backdrop('A')+
