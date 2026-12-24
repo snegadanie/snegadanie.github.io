@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://snegadanie.github.io/">
 <meta property="og:title" content="Снегадание на Новый год">
 <meta property="og:description" content="Кати снежный ком, получи предсказание на 2027 год и помоги команде слепить общего снеговика.">
-<meta property="og:image" content="https://snegadanie.github.io/og.jpg">
+<meta property="og:image" content="https://snegadanie.github.io/og-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -52,6 +52,10 @@ button{font-family:inherit;cursor:pointer}
 .btn.big{min-width:min(100%,280px);font-size:20px}
 .link{appearance:none;border:0;background:none;color:var(--cob);font:500 16px var(--f-body);text-decoration:underline;text-underline-offset:4px;padding:10px 6px;min-height:44px}
 .row{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:center;align-items:center}
+/* место под ссылки и подсказку занято всегда, чтобы кнопка «Катить ком» не прыгала после предсказания */
+#after[hidden]{display:flex!important;visibility:hidden}
+#after{flex-wrap:nowrap}
+@media (max-width:430px){#after{gap:0 6px}#after .link{font-size:14px;padding:10px 4px;white-space:nowrap}}
 .toast{min-height:1.4em;margin:0;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 
 .veil{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,26,74,.5)}
@@ -435,7 +439,7 @@ function paintMan(p){
 /* ================= снежок коллеге ================= */
 function shareText(){return 'Лови снежок! Мы лепим большого снеговика всей командой и уже собрали его на '+Math.round(prog()*100)+'%. Катай свой снежный ком, помоги нам закончить снеговика и получи предсказание на 2027 год.'+(SHARE_URL?' '+SHARE_URL:'');}
 function throwBall(out){
-  const done=ok=>{$(out).textContent=ok?'Скопировано! Теперь закинуть в коллегу':'Ой, попробуй вручную: '+shareText();};
+  const done=ok=>{$(out).textContent=ok?'Скопировано! Теперь закинь в коллегу':'Ой, попробуй вручную: '+shareText();};
   try{navigator.clipboard.writeText(shareText()).then(()=>done(true),()=>done(false));}catch(e){done(false);}
 }
 
