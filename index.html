@@ -37,10 +37,10 @@ button{font-family:inherit;cursor:pointer}
 
 .screen{position:absolute;inset:0;display:none;flex-direction:column;z-index:1}
 .screen.on{display:flex}
-.stage{position:relative;flex:1;min-height:0}
+.stage{position:relative;flex:1;min-height:0;background:linear-gradient(var(--sky) 0 calc(100% - 6px),var(--snow) 0)}
 .stage svg{position:absolute;inset:0;width:100%;height:100%}
-.foot{background:var(--snow);color:var(--ink);padding:6px 16px max(18px,env(safe-area-inset-bottom))}
-.foot>div{width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.foot{background:var(--snow);color:var(--ink);margin-top:-1px;padding:clamp(10px,2.4vh,26px) 20px max(20px,env(safe-area-inset-bottom))}
+.foot>div{width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.5vh,14px);text-align:center}
 .cap{margin:0;font:800 clamp(24px,5.8vw,32px)/1.1 var(--f-body);letter-spacing:-.02em;color:var(--cob);text-wrap:balance;min-height:1.05em}
 .sub{margin:0;color:var(--mute);font-size:16px;text-wrap:balance;min-height:1.5em;white-space:pre-line}
 .balls{display:flex;gap:5px;justify-content:center}
@@ -49,7 +49,7 @@ button{font-family:inherit;cursor:pointer}
 .btn{appearance:none;border:0;border-radius:999px;background:var(--orange);color:#fff;font:700 18px var(--f-body);padding:15px 34px;min-height:52px;box-shadow:0 5px 0 #c43405;transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c43405}
 .btn:disabled{opacity:.7}
-.btn.big{min-width:min(100%,280px);font-size:20px}
+.btn.big{min-width:min(100%,280px);font-size:20px;margin-top:clamp(2px,1.4vh,14px)}
 .link{appearance:none;border:0;background:none;color:var(--cob);font:500 16px var(--f-body);text-decoration:underline;text-underline-offset:4px;padding:10px 6px;min-height:44px}
 .row{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:center;align-items:center}
 /* место под ссылки и подсказку занято всегда, чтобы кнопка «Катить ком» не прыгала после предсказания */
@@ -334,13 +334,13 @@ let dCur=dOf(0),tw=0,cxNow=CX,W,B,BS,P,T;
 /* космос: когда ком перерастает стратосферу, небо гаснет, проступают звёзды и изгиб Земли */
 function space(){const r=seeded('space');let st='';
   for(let i=0;i<90;i++){const b=r();st+='<circle cx="'+f2(-20+r()*440)+'" cy="'+f2(r()*236)+'" r="'+f2(.35+b*b*1.3)+'" fill="'+(r()<.2?'#ffd83b':'#fff')+'" opacity="'+f2(.45+r()*.55)+'"/>';}
-  return '<g id="SP" style="opacity:0"><defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05061c"/><stop offset=".7" stop-color="#0d1250"/><stop offset="1" stop-color="#1b27a8"/></linearGradient>'+
+  return '<g id="SP" style="opacity:0"><defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05061c"/><stop offset=".5" stop-color="#080b33"/><stop offset=".72" stop-color="#0f1668"/><stop offset=".86" stop-color="#1b27a8"/><stop offset=".94" stop-color="#2e43e0"/><stop offset="1" stop-color="#5a7cff"/></linearGradient><linearGradient id="spf" gradientUnits="userSpaceOnUse" x1="0" y1="232" x2="0" y2="299"><stop offset="0" stop-color="#5a7cff" stop-opacity="0"/><stop offset=".3" stop-color="#6f8cff" stop-opacity=".3"/><stop offset=".55" stop-color="#93a8ff" stop-opacity=".68"/><stop offset=".78" stop-color="#c9d3ff" stop-opacity=".92"/><stop offset=".93" stop-color="#eaeeff"/><stop offset="1" stop-color="#f4f6ff"/></linearGradient>'+
    '<radialGradient id="eag" gradientUnits="userSpaceOnUse" cx="200" cy="'+(GY+594)+'" r="640"><stop offset=".935" stop-color="#8fd8ff" stop-opacity=".9"/><stop offset=".965" stop-color="#5a7cff" stop-opacity=".35"/><stop offset="1" stop-color="#5a7cff" stop-opacity="0"/></radialGradient>'+
    '<linearGradient id="erg" gradientUnits="userSpaceOnUse" x1="0" y1="'+(GY-8)+'" x2="0" y2="300"><stop offset="0" stop-color="#3f6bff"/><stop offset="1" stop-color="#2233c4"/></linearGradient><clipPath id="ecp"><circle cx="200" cy="'+(GY+594)+'" r="600"/></clipPath></defs>'+
-   '<rect x="-420" y="-420" width="1240" height="760" fill="url(#spg)"/>'+st+
+   '<rect x="-420" y="-420" width="1240" height="720" fill="url(#spg)"/>'+st+
    '<g id="SPE"><circle cx="200" cy="'+(GY+594)+'" r="640" fill="url(#eag)"/><circle cx="200" cy="'+(GY+594)+'" r="600" fill="url(#erg)"/>'+
    '<g clip-path="url(#ecp)" fill="#fff" opacity=".8"><ellipse cx="70" cy="'+(GY+14)+'" rx="46" ry="3.2"/><ellipse cx="112" cy="'+(GY+22)+'" rx="30" ry="2.4"/><ellipse cx="318" cy="'+(GY+11)+'" rx="38" ry="2.8"/><ellipse cx="270" cy="'+(GY+27)+'" rx="52" ry="3"/><ellipse cx="20" cy="'+(GY+30)+'" rx="34" ry="2.6"/><ellipse cx="385" cy="'+(GY+25)+'" rx="30" ry="2.4"/></g>'+
-   '</g><rect x="-420" y="270" width="1240" height="30" fill="url(#fdA)"/></g>';}
+   '</g><rect x="-420" y="232" width="1240" height="70" fill="url(#spf)"/></g>';}
 function buildPlay(){
   $('sv').innerHTML='<defs><clipPath id="cbA"><path d="'+BLOB+'"/></clipPath></defs>'+backdrop('A')+space()+
    '<g id="J"><g id="W"><g transform="translate(-16,0)">'+HOUSE+'</g><g transform="translate(14,0)">'+TREE(5,1)+'</g><g transform="translate(-7,0)">'+TREE(3,2)+'</g><g transform="translate(8,0)">'+TREE(2.2,3)+'</g>'+
