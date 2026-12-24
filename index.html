@@ -162,7 +162,7 @@ const WISHES=[
  'Весной вы с кем-то из коллег просидите в кафе до самого закрытия, и из этого вечера вырастет дружба.'
 ];
 /* подписи к диаметру кома, в метрах: подпись действует, пока диаметр меньше порога */
-const CAPS=[[.5,'Пока снежок'],[.9,'Покатили!'],[1.3,'Ком уже тебе по пояс'],[1.7,'Теперь и ком и всё по плечу'],[3,'Кто кого теперь катает?'],[5,'Гига ком, что и слона не заметили'],[12,'Ком, тебе на следующей'],[30,'Сдаётся ком с видом на двор'],[120,'Вау! В коме уже три подъезда'],[400,'Франция, это тебе за 1812'],[9000,'Ого, у кома появился свой климат'],[1e5,'Гора Эверест на фоне кома... Это х...'],[1e12,'Хьюстон, у нас ком']];
+const CAPS=[[.5,'Пока снежок'],[.9,'Покатили!'],[1.3,'Ком уже тебе по пояс'],[1.7,'Теперь и ком и всё по плечу'],[3,'Кто кого теперь катает?'],[5,'Гига ком, что и слона не заметили'],[12,'Ком, тебе на следующей'],[30,'Сдаётся ком с видом на двор'],[120,'Вау! В коме уже три подъезда'],[400,'Франция, это тебе за 1812'],[9000,'Ого, у кома появился свой климат'],[1e5,'Гора Эверест на фоне кома... Это х...'],[3.4e6,'Хьюстон, у нас ком'],[1.27e7,'Луна, подвинься'],[1.39e9,'Ком перерос Землю. Катить больше негде'],[9.46e15,'Солнце теперь в тени кома'],[1e21,'Ком уже измеряют в световых годах'],[8.8e26,'Млечный Путь теперь снежный'],[Infinity,'Вселенная закончилась. Ком — нет']];
 const SAY=['','Пошло, снег липнет','Хорошо катится','Так держать','Уже тяжеловато','Половина пути','Ещё чуть-чуть','Предсказание греется','Почти','Последний толчок'];
 /* подписи к общему снеговику: действует, когда прогресс не меньше порога */
 const MAN=[[0,'Давай слепим снеговика вместе!'],[.01,'Лепим первый ком'],[.34,'Первый ком готов, лепим второй'],[.67,'Лепим голову снеговика'],[.9,'Осталось добавить нос и шляпу'],[1,'Наш снеговик готов!']];
@@ -317,14 +317,18 @@ const MOUNT='<g><path d="M-7000 0 L-2600 -5200 L-1500 -4700 L0 -8849 L1100 -6900
  '<path d="M0 -8849 L-1050 -7150 L-560 -7450 L-180 -6900 L60 -7500Z" fill="#fbfbff"/><path d="M0 -8849 L60 -7500 L420 -7050 L760 -7500 L1100 -6900Z" fill="#c9d3ff"/>'+
  '<path d="M-2600 -5200 L-3150 -4550 L-2700 -4750 L-2300 -4400 L-1900 -4880Z" fill="#fbfbff"/><path d="M1900 -7300 L1500 -6800 L1950 -6650 L2350 -6350Z" fill="#c9d3ff"/></g>';
 /* [диаметр от, до, левый край, правый край, рисунок] */
-const MARKS=[[3,5,-2.1,3.1,ELEPH],[5,12,-5.6,5.9,BUS],[12,30,-4.6,6.1,YARD],[30,120,-18.5,21.5,BLOCK],[120,400,-63,63,EIFFEL],[5000,1e12,-2600,2600,MOUNT]];
+const orb=(R,a,b,c,ex)=>'<g transform="translate(0,'+(-R)+') scale('+R+')"><circle r="1" fill="'+a+'"/><path d="M0 -1 A1 1 0 0 1 0 1 A.55 1 0 0 0 0 -1Z" fill="'+b+'"/>'+ex.replace(/#c/g,c)+'</g>';
+const MOON=orb(1.737,'#dfe4ff','#aab6f5','#b9c5ff','<circle cx="-.4" cy="-.3" r=".2" fill="#c"/><circle cx="-.1" cy=".4" r=".28" fill="#c"/><circle cx="-.62" cy=".25" r=".11" fill="#c"/><circle cx=".1" cy="-.6" r=".12" fill="#c"/>'),
+ EARTH=orb(6.371,'#3f6bff','#2233c4','#19c98a','<path d="M-.75 -.35 Q-.5 -.75 -.1 -.6 Q.05 -.3 -.25 -.1 Q-.35 .25 -.6 .1 Q-.85 -.05 -.75 -.35Z" fill="#c"/><path d="M-.2 .3 Q.1 .2 .2 .5 Q.1 .85 -.15 .8 Q-.35 .55 -.2 .3Z" fill="#c"/><ellipse cx="-.3" cy="-.82" rx=".4" ry=".07" fill="#fff"/><ellipse cx=".15" cy=".05" rx=".5" ry=".06" fill="#fff" opacity=".9"/><ellipse cx="-.45" cy=".55" rx=".3" ry=".05" fill="#fff" opacity=".9"/>'),
+ SUN=orb(.696,'#ffd83b','#ffb020','#ff8a1c','<circle cx="-.45" cy="-.2" r=".12" fill="#c" opacity=".7"/><circle cx="-.2" cy=".45" r=".08" fill="#c" opacity=".7"/><circle r="1.06" fill="none" stroke="#ffe680" stroke-width=".04" opacity=".6"/>');
+const MARKS=[[3,5,-2.1,3.1,ELEPH],[5,12,-5.6,5.9,BUS],[12,30,-4.6,6.1,YARD],[30,120,-18.5,21.5,BLOCK],[120,400,-63,63,EIFFEL],[5000,1e6,-2600,2600,MOUNT],[2e6,1.27e7,-1.737e6,1.737e6,MOON,1e6],[1.27e7,3e8,-6.371e6,6.371e6,EARTH,1e6],[3e8,2e10,-6.96e8,6.96e8,SUN,1e9]];
 /* «свой климат»: облака вокруг большого кома, в долях его радиуса */
 const CLOUDS=[[-.98,-.2,.62],[.92,.3,.56],[.3,-.98,.46],[-.35,.55,.4]].map(([x,y,k])=>'<g transform="translate('+x+','+y+') scale('+k+')"><ellipse cx=".04" cy=".17" rx=".92" ry=".17" fill="#7f8fff"/><ellipse cx="-.48" cy=".04" rx=".45" ry=".21" fill="#e6eaff"/><ellipse cx="0" cy="-.1" rx=".5" ry=".31" fill="#fff"/><ellipse cx=".5" cy=".05" rx=".42" ry=".2" fill="#e6eaff"/><ellipse cx="0" cy=".06" rx=".8" ry=".12" fill="#fff"/></g>').join('');
 
 /* ================= экран «Ком» ================= */
 const CX=200,GY=262,RMAX=86;let VW=400,MKS=[],CL;
 /* темп роста привязан к X: к предсказанию ком всегда около 8,7 м, дальше растёт так же неторопливо */
-const GK=10/X,dOf=n=>n<=X?.4*Math.pow(1.36,n*GK):Math.min(5e5,.4*Math.pow(1.36,10)*Math.pow(1.12,(n-X)*GK));
+const GK=10/X,dOf=n=>n<=X?.4*Math.pow(1.36,n*GK):Math.min(1e300,.4*Math.pow(1.36,10)*Math.pow(1.12,(n-X)*GK));
 let dCur=dOf(0),tw=0,cxNow=CX,W,B,BS,P,T;
 /* космос: когда ком перерастает стратосферу, небо гаснет, проступают звёзды и изгиб Земли */
 function space(){const r=seeded('space');let st='';
@@ -333,24 +337,27 @@ function space(){const r=seeded('space');let st='';
    '<radialGradient id="eag" gradientUnits="userSpaceOnUse" cx="200" cy="'+(GY+594)+'" r="640"><stop offset=".935" stop-color="#8fd8ff" stop-opacity=".9"/><stop offset=".965" stop-color="#5a7cff" stop-opacity=".35"/><stop offset="1" stop-color="#5a7cff" stop-opacity="0"/></radialGradient>'+
    '<linearGradient id="erg" gradientUnits="userSpaceOnUse" x1="0" y1="'+(GY-8)+'" x2="0" y2="300"><stop offset="0" stop-color="#3f6bff"/><stop offset="1" stop-color="#2233c4"/></linearGradient><clipPath id="ecp"><circle cx="200" cy="'+(GY+594)+'" r="600"/></clipPath></defs>'+
    '<rect x="-420" y="-420" width="1240" height="760" fill="url(#spg)"/>'+st+
-   '<circle cx="200" cy="'+(GY+594)+'" r="640" fill="url(#eag)"/><circle cx="200" cy="'+(GY+594)+'" r="600" fill="url(#erg)"/>'+
+   '<g id="SPE"><circle cx="200" cy="'+(GY+594)+'" r="640" fill="url(#eag)"/><circle cx="200" cy="'+(GY+594)+'" r="600" fill="url(#erg)"/>'+
    '<g clip-path="url(#ecp)" fill="#fff" opacity=".8"><ellipse cx="70" cy="'+(GY+14)+'" rx="46" ry="3.2"/><ellipse cx="112" cy="'+(GY+22)+'" rx="30" ry="2.4"/><ellipse cx="318" cy="'+(GY+11)+'" rx="38" ry="2.8"/><ellipse cx="270" cy="'+(GY+27)+'" rx="52" ry="3"/><ellipse cx="20" cy="'+(GY+30)+'" rx="34" ry="2.6"/><ellipse cx="385" cy="'+(GY+25)+'" rx="30" ry="2.4"/></g>'+
-   '<rect x="-420" y="270" width="1240" height="30" fill="url(#fdA)"/></g>';}
+   '</g><rect x="-420" y="270" width="1240" height="30" fill="url(#fdA)"/></g>';}
 function buildPlay(){
   $('sv').innerHTML='<defs><clipPath id="cbA"><path d="'+BLOB+'"/></clipPath></defs>'+backdrop('A')+space()+
    '<g id="J"><g id="W"><g transform="translate(-16,0)">'+HOUSE+'</g><g transform="translate(14,0)">'+TREE(5,1)+'</g><g transform="translate(-7,0)">'+TREE(3,2)+'</g><g transform="translate(8,0)">'+TREE(2.2,3)+'</g>'+
    '<g id="MK">'+MARKS.map((m,i)=>'<g class="mk" id="mk'+i+'">'+m[4]+'</g>').join('')+'</g><g id="BS">'+shadow(1.5,2.6,.2,.6)+'</g><g id="P"><g id="pa">'+PERSON+'</g><g id="pb">'+DOG+'</g></g><g id="B">'+ball('A',3)+'</g><g id="CL" class="mk" opacity=".92">'+CLOUDS+'</g><g id="P2"><g id="ta">'+PERSON_TOP+'</g><g id="tb">'+DOG+'</g></g></g></g><g id="puffs"></g>';
   W=$('W');B=$('B');BS=$('BS');P=$('P');T=B.querySelector('.tex');MKS=MARKS.map((m,i)=>$('mk'+i));CL=$('CL');
 }
-function paint(d){
-  const r=d/2,rpx=Math.min(RMAX,24+34*r),sc=Math.min(70,rpx/r);
+function paint(D){
+  /* сцена рисуется в условных единицах не больше 10 км: браузер теряет точность на астрономических числах */
+  const q=Math.max(1,D/1e4),d=D/q,r=d/2,rpx=Math.min(RMAX,24+34*r),sc=Math.min(70,rpx/r);
   /* пока ком маленький, сдвигаем сцену вправо, чтобы такса не уходила за край; когда вырос — влево, чтобы справа встал ориентир */
   cxNow=CX+52*clamp((2.9-d)/.5,0,1)-clamp(VW/2-RMAX-5,0,48)*clamp((d-2.6)/.8,0,1);
   const room=(200+VW/2-cxNow)/sc-r;
-  MARKS.forEach((m,i)=>{const on=d>=m[0]&&d<m[1];MKS[i].classList.toggle('on',on);if(!on)return;
-    const w=m[3]-m[2],xl=w<=room-.14*r?r*1.07:r+room-.05*r-w;MKS[i].setAttribute('transform','translate('+(xl-m[2]).toFixed(3)+',0)');});
-  $('SP').style.opacity=f2(clamp((Math.log10(d)-4.18)/.82,0,1));
-  CL.classList.toggle('on',d>=400);CL.setAttribute('transform','translate(0,'+(-r)+') scale('+r+')');
+  MARKS.forEach((m,i)=>{const on=D>=m[0]&&D<m[1];MKS[i].classList.toggle('on',on);if(!on)return;
+    const w=(m[3]-m[2])/q,xl=w<=room-.14*r?r*1.07:r+room-.05*r-w;MKS[i].setAttribute('transform','translate('+(xl-m[2]/q).toFixed(3)+',0) scale('+(m[5]||1)/q+')');});
+  $('SP').style.opacity=f2(clamp((Math.log10(D)-4.18)/.82,0,1));
+  /* когда ком перерастает Луну, Земля под ним уходит: остаётся открытый космос */
+  const eo=f2(1-clamp((Math.log10(D)-6.3)/.8,0,1));$('SPE').style.opacity=eo;BS.style.opacity=eo;
+  CL.classList.toggle('on',D>=400&&D<1.27e7);CL.setAttribute('transform','translate(0,'+(-r)+') scale('+r+')');
   W.setAttribute('transform','translate('+f2(cxNow)+','+GY+') scale('+sc+')');
   B.setAttribute('transform','translate(0,'+(-r)+') scale('+r+')');
   BS.setAttribute('transform','scale('+r+')');
@@ -367,7 +374,13 @@ function puff(){if(still)return;const g=$('puffs'),r=Math.min(RMAX,24+17*dCur);
     c.style.setProperty('--dx',f2(-12-Math.random()*20)+'px');c.style.setProperty('--dy',f2(-6-Math.random()*16)+'px');g.appendChild(c);setTimeout(()=>c.remove(),600);}}
 function tween(to){const from=dCur,t0=performance.now(),id=++tw;
   const step=t=>{if(id!==tw)return;const k=clamp((t-t0)/380,0,1),e=1-(1-k)**3;dCur=from*Math.pow(to/from,e);paint(dCur);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
-function fmt(m){return m<1?Math.round(m*100)+' см':m<10?m.toFixed(1).replace('.',',')+' м':m<1000?Math.round(m)+' м':(m/1000).toFixed(m<1e4?1:0).replace('.',',')+' км';}
+/* размер кома словами: от сантиметров до вселенных, потолка нет */
+function fmt(m){const n=v=>v<10?v.toFixed(1).replace('.',','):String(Math.round(v)),LY=9.461e15,U=8.8e26;
+  if(m<1)return Math.round(m*100)+' см';if(m<10)return n(m)+' м';if(m<1000)return Math.round(m)+' м';
+  if(m<1e6)return n(m/1e3)+' км';if(m<1e9)return n(m/1e6)+' тыс. км';if(m<1e12)return n(m/1e9)+' млн км';if(m<1e15)return n(m/1e12)+' млрд км';if(m<LY)return n(m/1e15)+' трлн км';
+  if(m<U){const v=m/LY;return v<10?n(v)+' св. года':v<1e3?n(v)+' св. лет':v<1e6?n(v/1e3)+' тыс. св. лет':v<1e9?n(v/1e6)+' млн св. лет':n(v/1e9)+' млрд св. лет';}
+  const u=m/U;if(u<10)return n(u)+' вселенной';if(u<1e3)return n(u)+' вселенных';if(u<1e6)return n(u/1e3)+' тыс. вселенных';if(u<1e9)return n(u/1e6)+' млн вселенных';if(u<1e12)return n(u/1e9)+' млрд вселенных';
+  return '10'+String(Math.floor(Math.log10(u))).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c])+' вселенных';}
 function capFor(d){for(const [k,t] of CAPS)if(d<k)return t;return CAPS[CAPS.length-1][1];}
 function hud(){
   const n=S.me.clicks,p=Math.min(n,X),d=dOf(n);
